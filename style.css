@@ -1,0 +1,399 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #0a0a0a;
+    color: #00ff88;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('neon_ghost_background_1.png') center/cover no-repeat;
+    opacity: 0.1;
+    z-index: -2;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+    z-index: -1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.ghost-icon {
+    width: 60px;
+    height: 60px;
+    filter: drop-shadow(0 0 20px #00ff88);
+    animation: float 3s ease-in-out infinite;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 700;
+    text-shadow: 
+        0 0 10px #00ff88,
+        0 0 20px #00ff88,
+        0 0 40px #00ff88;
+    animation: pulse 2s ease-in-out infinite alternate;
+}
+
+.electric-line {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ff88, transparent);
+    position: relative;
+    margin: 20px 0;
+    animation: electric-flow 2s linear infinite;
+}
+
+.electric-line::before,
+.electric-line::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    height: 4px;
+    width: 20px;
+    background: #00ff88;
+    border-radius: 2px;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+.electric-line::before {
+    left: 0;
+    animation: spark-left 2s linear infinite;
+}
+
+.electric-line::after {
+    right: 0;
+    animation: spark-right 2s linear infinite;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #00ff88;
+    text-shadow: 0 0 20px #00ff88;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ff88, transparent);
+}
+
+.groups-grid,
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.group-card,
+.service-card {
+    background: rgba(0, 255, 136, 0.05);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.group-card:hover,
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: #00ff88;
+    box-shadow: 
+        0 10px 30px rgba(0, 255, 136, 0.3),
+        inset 0 0 20px rgba(0, 255, 136, 0.1);
+}
+
+.card-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.group-card:hover .card-glow,
+.service-card:hover .card-glow {
+    opacity: 1;
+}
+
+.group-card h3,
+.service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.join-btn,
+.service-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background: linear-gradient(45deg, rgba(0, 255, 136, 0.2), rgba(0, 255, 136, 0.4));
+    border: 2px solid #00ff88;
+    border-radius: 25px;
+    color: #00ff88;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px rgba(0, 255, 136, 0.5);
+}
+
+.join-btn:hover,
+.service-btn:hover {
+    background: linear-gradient(45deg, rgba(0, 255, 136, 0.4), rgba(0, 255, 136, 0.6));
+    box-shadow: 
+        0 0 20px rgba(0, 255, 136, 0.6),
+        inset 0 0 20px rgba(0, 255, 136, 0.2);
+    transform: scale(1.05);
+}
+
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.join-btn:hover .btn-glow,
+.service-btn:hover .btn-glow {
+    left: 100%;
+}
+
+.join-btn.danger {
+    background: linear-gradient(45deg, rgba(255, 0, 0, 0.2), rgba(255, 0, 0, 0.4));
+    border-color: #ff0040;
+    color: #ff0040;
+    text-shadow: 0 0 5px rgba(255, 0, 64, 0.5);
+}
+
+.join-btn.danger:hover {
+    background: linear-gradient(45deg, rgba(255, 0, 0, 0.4), rgba(255, 0, 0, 0.6));
+    box-shadow: 
+        0 0 20px rgba(255, 0, 64, 0.6),
+        inset 0 0 20px rgba(255, 0, 64, 0.2);
+}
+
+.group-card.special {
+    border-color: #ffaa00;
+}
+
+.group-card.special h3 {
+    color: #ffaa00;
+    text-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+}
+
+.group-card.warning {
+    border-color: #ff0040;
+}
+
+.group-card.warning h3 {
+    color: #ff0040;
+    text-shadow: 0 0 10px rgba(255, 0, 64, 0.5);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 30px 0;
+    color: rgba(0, 255, 136, 0.7);
+}
+
+.floating-ghosts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ghost {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: url('ghost_icon.png') center/contain no-repeat;
+    opacity: 0.1;
+    filter: drop-shadow(0 0 10px #00ff88);
+}
+
+.ghost-1 {
+    top: 20%;
+    left: 10%;
+    animation: float-ghost 8s ease-in-out infinite;
+}
+
+.ghost-2 {
+    top: 60%;
+    right: 15%;
+    animation: float-ghost 10s ease-in-out infinite reverse;
+}
+
+.ghost-3 {
+    top: 80%;
+    left: 70%;
+    animation: float-ghost 12s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse {
+    0% { text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 40px #00ff88; }
+    100% { text-shadow: 0 0 20px #00ff88, 0 0 30px #00ff88, 0 0 60px #00ff88; }
+}
+
+@keyframes electric-flow {
+    0% { background-position: -100% 0; }
+    100% { background-position: 100% 0; }
+}
+
+@keyframes spark-left {
+    0%, 100% { left: 0; opacity: 1; }
+    50% { left: 50%; opacity: 0.5; }
+}
+
+@keyframes spark-right {
+    0%, 100% { right: 0; opacity: 1; }
+    50% { right: 50%; opacity: 0.5; }
+}
+
+@keyframes float-ghost {
+    0%, 100% { 
+        transform: translate(0, 0) rotate(0deg); 
+        opacity: 0.1; 
+    }
+    25% { 
+        transform: translate(50px, -30px) rotate(5deg); 
+        opacity: 0.2; 
+    }
+    50% { 
+        transform: translate(-30px, -60px) rotate(-5deg); 
+        opacity: 0.15; 
+    }
+    75% { 
+        transform: translate(20px, -20px) rotate(3deg); 
+        opacity: 0.25; 
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+    }
+    
+    .logo {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .ghost-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .groups-grid,
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .group-card,
+    .service-card {
+        padding: 20px;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .title {
+        font-size: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .join-btn,
+    .service-btn {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+}
+
